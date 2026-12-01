@@ -58,6 +58,21 @@ def import_clicked():
 def search_clicked():
     matches = controller.search_student(search_entry.get())
 
+# When Summary Report is clicked, open a second window that fades in and shows the report
+def report_clicked():
+    report_window = ctk.CTkToplevel(root)
+    report_window.title("Summary Report")
+    report_window.geometry("520x560")
+    report_window.attributes("-alpha", 0.0)
+
+    report_box = ctk.CTkTextbox(report_window, font=APP_FONT, corner_radius=12)
+    report_box.pack(fill="both", expand=True, padx=20, pady=20)
+    show_text(report_box, controller.get_report())
+
+    # Bring the window to the front (on Windows it can open behind the main one), then fade it in
+    report_window.after(150, report_window.lift)
+    fade_in(report_window, 0.0)
+    
     # Only one student found? Load them into the form so they can be edited
     if len(matches) == 1:
         fill_form(matches[0])
@@ -78,8 +93,7 @@ def search_on_enter(event):
 
 # Turns one student's info into one neat line for the results box
 def format_record(record):
-    return (str(record[0]) + "   " + record[1] + " " + record[2] + "   |   "
-            + record[4] + "   |   GPA " + str(record[5]) + "   |   " + record[6] + "\n")
+    return (str(record[0]) + "   " + record[1] + " " + record[2] + "   |   " + record[4] + "   |   GPA " + str(record[5]) + "   |   " + record[6] + "\n")
 
 
 # When Update is clicked, send everything in the form to the controller and show what happened
@@ -141,6 +155,9 @@ file_menu.add_command(label="Exit", command=root.quit)
 menu_bar.add_cascade(label="File", menu=file_menu)
 root.configure(menu=menu_bar)
 
+#Summary report 
+ctk.CTkButton(actions, text="Summary Report", width=150, height=36,
+              command=report_clicked, font=APP_FONT).grid(row=0, column=1, padx=10)
 # The Import CSV button at the top
 actions = ctk.CTkFrame(root, fg_color="transparent")
 actions.grid(row=1, column=0, padx=25, pady=(20, 10), sticky="ew")
