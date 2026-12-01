@@ -1,4 +1,5 @@
-""" File: model.py
+""" 
+File: model.py
 Created by: Lea N, Xander S.
 This program defines the Student class, handles data validation, and manages the SQLite database for student records.
 
@@ -283,7 +284,7 @@ def build_report():
     report = report + "Total students: " + str(total) + "\n"
     report = report + "Average GPA: " + str(average_gpa) + "\n"
     report = report + "Honors (GPA 3.5 or higher): " + str(honors) + "\n"
-    report = report + "Probation (GPA below 2.0): " + str(probation) + "\n"
+    report = report + "Academic Probation (GPA below 2.0): " + str(probation) + "\n"
 
     # Majors in alphabetical order, with how many students and their average GPA
     report = report + "\nStudents by Major:\n"
