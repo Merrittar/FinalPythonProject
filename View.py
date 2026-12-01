@@ -163,8 +163,7 @@ actions.grid(row=1, column=0, padx=25, pady=(20, 10), sticky="ew")
 ctk.CTkButton(actions, text="Import CSV", width=150, height=36, command=import_clicked, font=APP_FONT).grid(row=0, column=0, padx=(0, 10))
 
 # Summary report button, right next to Import CSV
-ctk.CTkButton(actions, text="Summary Report", width=150, height=36,
-              command=report_clicked, font=APP_FONT).grid(row=0, column=1, padx=10)
+ctk.CTkButton(actions, text="Summary Report", width=150, height=36, command=report_clicked, font=APP_FONT).grid(row=0, column=1, padx=10)
 
 # The search section: a rounded box holding the search bar and Search button
 search_card = ctk.CTkFrame(root, corner_radius=12)
