@@ -58,6 +58,19 @@ def import_clicked():
 def search_clicked():
     matches = controller.search_student(search_entry.get())
 
+    # Only one student found? Load them into the form so they can be edited
+    if len(matches) == 1:
+        fill_form(matches[0])
+        show_text(results_box, "1 student found. Edit the fields below and click Update.\n\n"
+                  + format_record(matches[0]))
+    # A bunch of students found? List them all in the results box
+    elif len(matches) > 1:
+        text = str(len(matches)) + " matches (search by ID to edit one):\n\n"
+        for record in matches:
+            text = text + format_record(record)
+        show_text(results_box, text)
+
+
 # When Summary Report is clicked, open a second window that fades in and shows the report
 def report_clicked():
     report_window = ctk.CTkToplevel(root)
@@ -72,18 +85,6 @@ def report_clicked():
     # Bring the window to the front (on Windows it can open behind the main one), then fade it in
     report_window.after(150, report_window.lift)
     fade_in(report_window, 0.0)
-    
-    # Only one student found? Load them into the form so they can be edited
-    if len(matches) == 1:
-        fill_form(matches[0])
-        show_text(results_box, "1 student found. Edit the fields below and click Update.\n\n"
-                  + format_record(matches[0]))
-    # A bunch of students found? List them all in the results box
-    elif len(matches) > 1:
-        text = str(len(matches)) + " matches (search by ID to edit one):\n\n"
-        for record in matches:
-            text = text + format_record(record)
-        show_text(results_box, text)
 
 
 # Lets you hit Enter in the search box instead of clicking Search
@@ -155,14 +156,15 @@ file_menu.add_command(label="Exit", command=root.quit)
 menu_bar.add_cascade(label="File", menu=file_menu)
 root.configure(menu=menu_bar)
 
-#Summary report 
-ctk.CTkButton(actions, text="Summary Report", width=150, height=36,
-              command=report_clicked, font=APP_FONT).grid(row=0, column=1, padx=10)
 # The Import CSV button at the top
 actions = ctk.CTkFrame(root, fg_color="transparent")
 actions.grid(row=1, column=0, padx=25, pady=(20, 10), sticky="ew")
 
 ctk.CTkButton(actions, text="Import CSV", width=150, height=36, command=import_clicked, font=APP_FONT).grid(row=0, column=0, padx=(0, 10))
+
+# Summary report button, right next to Import CSV
+ctk.CTkButton(actions, text="Summary Report", width=150, height=36,
+              command=report_clicked, font=APP_FONT).grid(row=0, column=1, padx=10)
 
 # The search section: a rounded box holding the search bar and Search button
 search_card = ctk.CTkFrame(root, corner_radius=12)
