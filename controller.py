@@ -77,3 +77,6 @@ def update_record(student_id, first_name, last_name, email, major, gpa, classifi
         messagebox.showinfo("Success", "Student record updated successfully.")
         return "Student Record Updated Successfully"
     return "Update Cancelled"
+
+def get_report():
+    return model.build_report()
