@@ -12,7 +12,7 @@ from tkinter import filedialog
 
 # Lets the user grab the CSV and import it
 def import_file():
-    # askopenfilename returns the file path, or "" if the user clicked Cancel
+    # returning the filepath for user
     filename = filedialog.askopenfilename()
     if filename == "":
         return ""
