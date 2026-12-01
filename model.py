@@ -52,7 +52,7 @@ def clean_n_validate(student_id, first_name, last_name, email, major, gpa_text, 
     classification = classification.strip()
 
     # Fix the capital letters of the classification by matching it to the valid list
-    # (upper() lets "junior" or "JUNIOR" match "Junior")
+    # Also ignores caps so that the user doesn't need to use case sensitive keywords
     for valid in valid_student_classifications:
         if classification.upper() == valid.upper():
             classification = valid
@@ -75,7 +75,6 @@ def clean_n_validate(student_id, first_name, last_name, email, major, gpa_text, 
         errors.append("Email must end with @appstate.edu")
     elif first_name != "" and last_name != "":
         # The email must start with first.last; slicing takes that many characters from the start
-        # (upper() makes the check ignore capital letters)
         expected_email = (first_name + "." + last_name).upper()
         if email.upper()[0:len(expected_email)] != expected_email:
             errors.append("Email does not match student name")
