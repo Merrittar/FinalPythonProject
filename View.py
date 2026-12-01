@@ -181,7 +181,7 @@ results_box = ctk.CTkTextbox(search_card, height=150, corner_radius=8,font=APP_F
 results_box.grid(row=1, column=0, columnspan=2, padx=15, pady=(0, 15), sticky="ew")
 show_text(results_box, "Search results will appear here.")
 
-# The Student Details section: a rounded box with a title
+# The Student Details section, we're making a rounded box with a title
 form_card = ctk.CTkFrame(root, corner_radius=12)
 form_card.grid(row=3, column=0, padx=25, pady=10, sticky="ew")
 
