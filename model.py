@@ -224,7 +224,8 @@ def load_csv(filename):
                     add_student(student)
                     valid_count = valid_count + 1
                 else:
-                    rejected.append("Row " + str(row_number) + " (ID " + student.student_id + "): " + "; ".join(errors))
+                    rejected.append("Row " + str(row_number) + 
+                    " (ID " + student.student_id + "): " + "; ".join(errors))
 
     return [valid_count, rejected]
 
@@ -235,3 +236,66 @@ def save_rejected_log(rejected):
     for message in rejected:
         file.write(message + "\n")
     file.close()
+
+# Summary report time >:)
+def build_report():
+    students = get_all_students()
+    total = len(students)
+    if total == 0:
+        return "No students in the database yet. Click Import CSV first."
+
+    gpa_total = 0
+    honors = 0
+    probation = 0
+    major_counts = {}
+    major_gpa_totals = {}
+    class_counts = {}
+
+    # Go through every student and add them to the totals and counts
+    for student in students:
+        major = student[4]
+        gpa = student[5]
+        classification = student[6]
+
+        gpa_total = gpa_total + gpa
+        if gpa >= 3.5:
+            honors = honors + 1
+        if gpa < 2.0:
+            probation = probation + 1
+
+        # Add 1 to this major's count, or start it at 1 if we haven't seen it yet
+        if major in major_counts:
+            major_counts[major] = major_counts[major] + 1
+            major_gpa_totals[major] = major_gpa_totals[major] + gpa
+        else:
+            major_counts[major] = 1
+            major_gpa_totals[major] = gpa
+
+        # Same thing for classification
+        if classification in class_counts:
+            class_counts[classification] = class_counts[classification] + 1
+        else:
+            class_counts[classification] = 1
+
+    # Build the report text one line at a time
+    average_gpa = round(gpa_total / total, 2)
+    report = "STUDENT SUMMARY REPORT\n\n"
+    report = report + "Total students: " + str(total) + "\n"
+    report = report + "Average GPA: " + str(average_gpa) + "\n"
+    report = report + "Honors (GPA 3.5 or higher): " + str(honors) + "\n"
+    report = report + "Probation (GPA below 2.0): " + str(probation) + "\n"
+
+    # Majors in alphabetical order, with how many students and their average GPA
+    report = report + "\nStudents by Major:\n"
+    majors = list(major_counts.keys())
+    majors.sort()
+    for major in majors:
+        major_average = round(major_gpa_totals[major] / major_counts[major], 2)
+        report = report + major + ": " + str(major_counts[major]) + " students, average GPA " + str(major_average) + "\n"
+
+    # How many students are in each classification?
+    report = report + "\nStudents by Classification:\n"
+    for classification in class_counts:
+        report = report + classification + ": " + str(class_counts[classification]) + "\n"
+
+    return report
